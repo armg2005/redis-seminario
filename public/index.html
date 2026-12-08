@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechStore • Catálogo & Gestão de Produtos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra Superior da Loja -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <div>
+          <h1>TechStore <span class="tag">Catálogo & Estoque</span></h1>
+          <p class="subtitle">Consulta e atualização de produtos em tempo real</p>
+        </div>
+      </div>
+
+      <div class="infra-status">
+        <span id="dbStatus" class="pill">PostgreSQL: ...</span>
+        <span id="redisStatus" class="pill">Redis: ...</span>
+      </div>
+    </header>
+
+    <!-- Seletor de Produto + Modo de Consulta -->
+    <section class="toolbar">
+      <div class="field-group">
+        <label for="produtoId">Selecionar Produto</label>
+        <select id="produtoId">
+          <option value="1">#001 — Notebook Gamer Ryzen 7</option>
+          <option value="2">#002 — Monitor Ultrawide 29" 144Hz</option>
+          <option value="3">#003 — Teclado Mecânico Switch Brown</option>
+        </select>
+      </div>
+
+      <div class="actions-group">
+        <button id="btnCacheAside" class="btn btn-primary">Consultar Produto (Com Cache)</button>
+        <button id="btnSemCache" class="btn btn-ghost">Forçar Leitura Direta (Sem Cache)</button>
+      </div>
+    </section>
+
+    <!-- Área Principal: Card do Produto + Formulário de Atualização -->
+    <main class="main-grid">
+      <!-- Vitrine / Detalhes do Produto -->
+      <article class="card product-card">
+        <div class="card-header">
+          <span class="eyebrow">DETALHES DO ITEM</span>
+          <span id="badgeStatus" class="cache-badge">PRONTO</span>
+        </div>
+
+        <h2 id="prodNome" class="product-title">Selecione um produto para carregar</h2>
+        <div id="prodPreco" class="product-price">R$ --,--</div>
+
+        <div class="product-meta">
+          <div class="meta-item">
+            <span class="meta-label">Código SKU</span>
+            <strong id="prodId">--</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Em Estoque</span>
+            <strong id="prodEstoque">-- un.</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Última Atualização</span>
+            <strong id="prodAtualizado">--</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- Painel Administrativo: Alterar Preço -->
+      <aside class="card admin-card">
+        <div class="card-header">
+          <span class="eyebrow">PAINEL ADMINISTRATIVO</span>
+        </div>
+        <h3>Atualizar Preço do Produto</h3>
+        <p class="helper-text">
+          Altere o preço no banco de dados escolhendo como o cache deve reagir à escrita:
+        </p>
+
+        <div class="form-stack">
+          <label for="novoPreco">Novo Valor (R$)</label>
+          <input type="number" id="novoPreco" step="0.01" placeholder="Ex: 4299.90" />
+
+          <div class="write-buttons">
+            <button id="btnWriteThrough" class="btn btn-success">
+              Salvar (Write-Through)
+            </button>
+            <button id="btnInvalidar" class="btn btn-warning">
+              Salvar e Invalidar Cache
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Barra de Telemetria / Diagnóstico Técnico Discreto -->
+    <footer class="telemetry-bar">
+      <div class="telemetry-metrics">
+        <span>Estratégia: <strong id="estrategiaAtual">Nenhuma</strong></span>
+        <span>Latência: <strong id="tempoResposta">0 ms</strong></span>
+        <span id="ttlInfo" class="ttl-tag"></span>
+      </div>
+      <details class="payload-details">
+        <summary>Ver resposta JSON da API</summary>
+        <pre id="jsonOutput">{ "status": "aguardando requisição" }</pre>
+      </details>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

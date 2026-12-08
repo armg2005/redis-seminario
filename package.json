@@ -1,0 +1,39 @@
+{
+  "name": "redis-seminario",
+  "version": "1.0.0",
+  "description": "Demonstração prática de estratégias de cache com Redis e PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gust77vo/Redis-seminario.git"
+  },
+  "keywords": [
+    "redis",
+    "cache",
+    "cache-aside",
+    "write-through",
+    "nodejs",
+    "postgresql"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Gust77vo/Redis-seminario/issues"
+  },
+  "homepage": "https://github.com/Gust77vo/Redis-seminario#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "redis": "^6.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
